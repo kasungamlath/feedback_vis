@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instructor Feedback Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="app-shell">
+      <section class="panel upload-panel">
+        <div class="upload-controls">
+          <div class="filter-item">
+            <label for="uploadInput">Upload Feedback Excel Files</label>
+            <input id="uploadInput" type="file" accept=".xlsx" multiple />
+          </div>
+          <button id="loadUploadBtn" type="button">Load Uploaded Files</button>
+        </div>
+        <p id="uploadStatus" class="upload-status">No files loaded yet. Upload .xlsx files to begin.</p>
+      </section>
+
+      <div id="dashboardContent" class="hidden">
+      <header class="hero">
+        <p class="eyebrow">Instructor Intelligence</p>
+        <h1>Feedback Atlas</h1>
+        <p class="subtitle">
+          See how students rate teaching across terms, courses, and groups. Built from your Excel responses.
+        </p>
+      </header>
+
+      <section class="panel chart-panel top-trend-panel">
+        <h2>Historical Trends by Term</h2>
+        <canvas id="historicalChart"></canvas>
+      </section>
+
+      <section class="panel heatmap-panel">
+        <h2>Term x Question Heatmap</h2>
+        <div id="termQuestionHeatmap" class="heatmap-wrap"></div>
+      </section>
+
+      <section class="panel filters">
+        <div class="filter-item">
+          <label for="termFilter">Term</label>
+          <select id="termFilter"></select>
+        </div>
+        <div class="filter-item">
+          <label for="courseFilter">Course</label>
+          <select id="courseFilter"></select>
+        </div>
+        <div class="filter-item">
+          <label for="groupFilter">Group</label>
+          <select id="groupFilter"></select>
+        </div>
+      </section>
+
+      <section class="kpis" id="kpiGrid"></section>
+
+      <section class="charts">
+        <article class="panel chart-panel">
+          <h2>Question Averages</h2>
+          <canvas id="questionChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <h2>Course Performance</h2>
+          <canvas id="courseChart"></canvas>
+        </article>
+      </section>
+
+      <section class="charts">
+        <article class="panel chart-panel">
+          <h2>Distribution by Metric (1-7)</h2>
+          <canvas id="distributionChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <h2>Positive vs Improvement Comment Rate</h2>
+          <canvas id="sentimentRatioChart"></canvas>
+        </article>
+      </section>
+
+      <section class="charts">
+        <article class="panel chart-panel">
+          <h2>What Students Liked Over Time</h2>
+          <canvas id="q7ThemeChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <h2>Suggested Improvements Over Time</h2>
+          <canvas id="improvementThemeChart"></canvas>
+        </article>
+      </section>
+
+      <section class="insights-grid">
+        <article class="panel">
+          <h2>Common Positive Words</h2>
+          <ul id="positiveWords" class="word-list"></ul>
+        </article>
+        <article class="panel">
+          <h2>Improvement Themes</h2>
+          <ul id="improvementWords" class="word-list"></ul>
+        </article>
+      </section>
+
+      <section class="panel comments-panel">
+        <h2>Comment Timeline</h2>
+        <div class="comment-controls">
+          <div class="filter-item">
+            <label for="commentTypeFilter">Comment Type</label>
+            <select id="commentTypeFilter">
+              <option value="All">All</option>
+              <option value="Positive">Positive</option>
+              <option value="Improve">Improve</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="commentSearch">Keyword Search</label>
+            <input id="commentSearch" type="text" placeholder="e.g. pace, examples, clear" />
+          </div>
+        </div>
+        <div id="commentsList" class="comment-list"></div>
+      </section>
+      </div>
+    </main>
+  </body>
+</html>
